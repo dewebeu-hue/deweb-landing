@@ -3,6 +3,7 @@ import { deploymentRobots, SITE_ORIGIN } from "../lib/seo-policy";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import "./surfaces.css";
+import "./studio.css";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 
@@ -11,9 +12,9 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  title: "deweb — Web-stranice i poslovne aplikacije po mjeri",
+  title: "deweb — Kreativno-tehnološki studio",
   description:
-    "deweb izrađuje i redizajnira poslovne web-stranice te razvija interne alate i poslovne aplikacije po mjeri.",
+    "Web stranice, poslovne aplikacije, reklamni video i AI automatizacija za poduzeća.",
   robots: deploymentRobots(process.env.VERCEL_ENV),
   icons: {
     icon: "/favicon.svg",

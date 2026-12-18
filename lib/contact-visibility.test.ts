@@ -24,7 +24,7 @@ test("public landing page displays only the approved direct contact and does not
   }
 
   const landing = readFileSync(join(root, "app", "page.tsx"), "utf8");
-  assert.match(landing, /Dinko Vuković/);
+  assert.doesNotMatch(landing, /Dinko Vuković|Vaš upit čita|Za početak je dovoljan jedan primjer/);
   assert.match(landing, /mailto:dinko@deweb\.hr/);
 });
 
@@ -38,7 +38,7 @@ test("marketing footer uses only the approved brand, domain, and legal links", (
   assert.match(header, /deweb-logo\.svg/);
   assert.match(layout, /<SiteFooter \/>/);
   const footer = readFileSync(join(root, "app", "site-footer.tsx"), "utf8");
-  assert.match(footer, /Web-stranice i poslovni alati po mjeri/);
+  assert.match(footer, /Kreativno-tehnološki studio/);
   assert.match(footer, /deweb j\.d\.o\.o\./);
   assert.match(footer, /mailto:dinko@deweb\.hr/);
   assert.match(footer, /Politika privatnosti/);

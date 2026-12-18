@@ -1,161 +1,136 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { ProblemForm } from "./problem-form";
 import { ProjectLink } from "./project-link";
+import { AutomationDemo } from "./automation-demo";
+import { Process } from "./process";
 import { ScrollReveal } from "./scroll-reveal";
 import { Portfolio } from "./portfolio";
 import { ServiceHero } from "./service-hero";
+import { Film } from "./studio-film";
 import { Icon } from "./ui-icon";
 import { readProjectSelection, type ProjectSelectionParams } from "../lib/project-selection";
 import { webOfferTerms, webPackages } from "../lib/web-packages";
 import { SITE_ORIGIN } from "../lib/seo-policy";
 
+const title = "deweb | Web stranice, aplikacije, video i AI automatizacija";
+const description = "Kreativno-tehnološki studio za izradu web stranica, webshopova i SaaS aplikacija, video oglase i automatizaciju poslovanja. Pogledajte projekte i pošaljite upit.";
 export const metadata: Metadata = {
-  title: "Izrada web-stranica, webshopova i poslovnih alata | deweb",
-  description: "deweb izrađuje web-stranice, webshopove i poslovne alate po mjeri. Pogledajte radove i opišite svoj projekt.",
+  title, description,
   openGraph: {
-    title: "Izrada web-stranica, webshopova i poslovnih alata | deweb",
-    description: "Izrada web-stranica, webshopova i poslovnih alata po mjeri.",
-    url: SITE_ORIGIN + "/",
-    siteName: "deweb",
-    images: [{ url: "/og-deweb.png", width: 1200, height: 630, alt: "deweb — web-stranice i poslovne aplikacije" }],
-    locale: "hr_HR",
-    type: "website",
+    title, description, url: SITE_ORIGIN + "/", siteName: "deweb",
+    images: [{ url: "/og-deweb.png", width: 1200, height: 630, alt: "deweb — kreativno-tehnološki studio" }],
+    locale: "hr_HR", type: "website",
   },
   twitter: { card: "summary_large_image" },
 };
 
-const process = [
-  ["Dogovor i ponuda", "Razgovaramo o cilju i materijalima. Prije početka znate što ulazi u projekt, koliko košta i koji je rok."],
-  ["Izrada i dorade", "Dobivate verziju koju možete isprobati. Zajedno prolazimo sadržaj i ugrađujemo dogovorene dorade."],
-  ["Provjera i predaja", "Provjeravamo rješenje na mobitelu i računalu. Web objavljujemo nakon prihvata i završnog plaćanja, a predaju poslovnog alata definiramo ponudom."],
+const services = [
+  ["web-stranice", "Web stranice i webshopovi", "web", "Posjetitelj vidi ponudu, ali ne zna što odabrati?", "Uređujemo sadržaj, dizajniramo stranice i povezujemo katalog s naplatom i dostavom. Kupca vodimo od prvog pregleda do upita ili kupnje."],
+  ["interni-alati", "Aplikacije i SaaS", "tool", "Tim vodi isti posao u nekoliko tablica?", "Razvijamo aplikacije u kojima svatko vidi svoje zadatke, rokove i status narudžbe. Za SaaS proizvode oblikujemo i pristup različitim korisničkim računima."],
+  ["produkcija", "Reklamni video", "video", "Kako prikazati vrijednost proizvoda u nekoliko sekundi?", "Odabiremo jednu poruku, pišemo scenarij i montiramo video u formatima za Reels, TikTok i YouTube Shorts. Tekstom i kadrovima prenosimo poruku i bez zvuka."],
+  ["automatizacija", "AI i automatizacija", "automation", "Prepisujete podatke iz e-pošte u poslovni sustav?", "Povezujemo vaš pretinac i poslovni softver. AI može prepoznati podatke iz upita i pripremiti nacrt ponude koji vaš tim provjerava prije slanja."],
+  ["savjetovanje", "Poslovno savjetovanje", "consulting", "Znate gdje posao zapinje, ali ne i što prvo promijeniti?", "Prolazimo jedan stvarni primjer, bilježimo gdje se gubi vrijeme i predlažemo redoslijed promjena, uključujući što možete riješiti postojećim alatima."],
 ] as const;
 
-const questions = [
-  ["Tko priprema tekstove i fotografije?", "Vi šaljete informacije i materijale koje imate. Mi ih uređujemo u dogovorenom opsegu, a vi potvrđujete završni sadržaj."],
-  ["Možete li obnoviti postojeći web?", "Da. Pregledamo postojeću stranicu, sadržaj i funkcije koje koristite pa predložimo opseg redizajna."],
-  ["Mogu li zadržati svoju domenu i pristupe?", webOfferTerms.ownership],
-  ["Mogu li kasnije mijenjati sadržaj?", webOfferTerms.editing],
-  ["Je li održavanje obvezno?", webOfferTerms.maintenance],
-  ["Što se ugovara izvan web-paketa?", webOfferTerms.exclusions],
-  ["Koji su dodatni i godišnji troškovi?", webOfferTerms.external + " " + webOfferTerms.managedHosting],
-  ["Kako se dogovaraju plaćanje i rok?", webOfferTerms.delivery],
-] as const;
+const stages = [
+  ["Razgovor", "Na primjeru jednog kupca ili radnog zadatka utvrđujemo što želite promijeniti."],
+  ["Plan", "Dogovaramo opseg, rok i cijenu. Skica, prototip ili scenarij pokazuju smjer prije izrade."],
+  ["Izvedba", "Isprobavate radnu verziju. Zajedno prolazimo ključne korake i ugrađujemo dogovorene izmjene."],
+  ["Predaja", "Provjeravamo završnu verziju i predajemo materijale i pristupe. Objavu dogovaramo s vama."],
+];
+
+function ServiceVisual({ type }: {type: typeof services[number][2]}) {
+  const visual = {
+    web: ["moira", "MOIRA", "WooCommerce · Novo sučelje"],
+    tool: ["idesh", "idesh", "Pretraga prijevoza"],
+    video: ["studio-poster", "deweb", "Kadar iz videa studija"],
+    automation: ["", "Obrada upita", "Primjer automatizacije"],
+    consulting: ["", "Plan projekta", "Primjer savjetovanja"],
+  }[type];
+  const steps = type === "automation" ? ["E-pošta kupca", "Nacrt ponude", "Vaša potvrda"] : ["Gdje zapinje prodaja?", "Što možemo isprobati?", "Kako ćemo znati da radi?"];
+  return <figure className={"service-image visual-" + type}>
+    <figcaption><span>{visual[1]}</span>{visual[2]}</figcaption>
+    {visual[0] ? <Image src={"/work/" + visual[0] + ".webp"} alt="" width={1120} height={type === "video" ? 630 : 573} unoptimized /> :
+      <ol>{steps.map((step,i) => <li key={step}><span>0{i+1}</span> {step}</li>)}</ol>}
+  </figure>;
+}
+
+function Packages() {
+  return <details className="packages">
+    <summary>Web paketi i cijene <Icon name="plus" /></summary>
+    {webPackages.map(item => <article key={item.id}>
+      <h3>{item.name} · {item.price.toLocaleString("hr-HR")} €</h3>
+      <p>{item.scope}.</p>
+      <ul>{item.features.map(f => <li key={f}>{f}</li>)}</ul>
+      <ProjectLink className="text-link" type="web" packageId={item.id}>Upit za paket {item.name} <Icon name="up-right" /></ProjectLink>
+    </article>)}
+    <p>{webOfferTerms.tax} {webOfferTerms.exclusions}</p>
+    <p>{webOfferTerms.external} {webOfferTerms.delivery}</p>
+    <details id="pitanja" className="packages"><summary>Domena, uređivanje i održavanje <Icon name="plus" /></summary>
+      {[webOfferTerms.ownership, webOfferTerms.editing, webOfferTerms.maintenance, webOfferTerms.managedHosting].map(text => <p key={text}>{text}</p>)}
+    </details>
+  </details>;
+}
 
 export default async function Home({ searchParams }: { searchParams: Promise<ProjectSelectionParams> }) {
   const initialSelection = readProjectSelection(await searchParams);
   return (
-    <main id="sadrzaj">
+    <main id="sadrzaj" className="studio">
       <link rel="canonical" href={`${SITE_ORIGIN}/`} />
       <ScrollReveal />
-      <section id="vrh" className="hero-surface" aria-labelledby="hero-title">
-        <ServiceHero />
-      </section>
-
+      <section id="vrh" className="hero-surface" aria-labelledby="hero-title"><ServiceHero /></section>
       <Portfolio />
-
-      <section id="web-stranice" className="pricing-section section" aria-labelledby="web-title">
-        <div className="frame">
-          <div className="section-intro">
-            <h2 id="web-title">Web-stranice i redizajn</h2>
-            <p>Jedna stranica za sažetu ponudu ili zasebne stranice za usluge, radove i kontakt. Oba paketa uključuju pripremu za mobitel i objavu.</p>
-          </div>
-          <div className="plans">
-            {webPackages.map(item => (
-              <article key={item.id} className={"plan " + (item.id === "business" ? "plan-business" : "")}>
-                <h3>{item.name}</h3>
-                <p className="price">{item.price.toLocaleString("hr-HR")} <span>€</span></p>
-                <p className="plan-scope">{item.scope}.</p>
-                <ul>
-                  {item.features.map(feature => <li key={feature}><Icon name="check" />{feature}</li>)}
-                </ul>
-                <ProjectLink type="web" packageId={item.id} className="text-link">
-                  Zatražite ponudu <span className="sr-only">za paket {item.name}</span><Icon name="up-right" />
-                </ProjectLink>
-              </article>
-            ))}
-          </div>
-          <div className="package-notes">
-            <div>
-              <p>Usluge su namijenjene isključivo poslovnim korisnicima — trgovačkim društvima, obrtima i drugim subjektima koji ih ugovaraju za potrebe svoje poslovne ili profesionalne djelatnosti.</p>
-              <p>{webOfferTerms.tax} Domena, hosting i licence ugovaraju se zasebno.</p>
-            </div>
-            <a className="text-link" href="#pitanja">Detalji paketa i troškova <Icon name="down" /></a>
-          </div>
-          <aside className="review-link">
-            <div><h3>Već imate web?</h3><p>Možemo provjeriti postavke, obrasce i ključne funkcije prije dorade.</p></div>
-            <a className="text-link" href="/tehnicka-provjera-weba">Tehnička provjera weba <Icon name="right" /></a>
-          </aside>
+      <section className="frame section studio-services" id="usluge" aria-labelledby="services-title">
+        <div className="service-content">
+          <p className="kicker">Usluge</p>
+          <h2 id="services-title">Od prvog klika do isporuke.</h2>
+          {services.map(([id, name, type, problem, answer], i) =>
+            <details name="usluge-studija" className="service" id={id} key={id} open={i === 0}>
+              <summary><span>0{i + 1}</span>{name}<Icon name="right" /></summary>
+              <div>
+                <ServiceVisual type={type} />
+                <h3>{problem}</h3>
+                <p>{answer}</p>
+                {type === "automation" && <a className="demo-jump" href="#primjer-automatizacije">Isprobajte obradu upita <Icon name="down" /></a>}
+                <ProjectLink type={type} className="text-link">{type === "web" ? "Upit za web stranicu" : "Pošaljite upit"} <Icon name="up-right" />{type !== "web" && <span className="sr-only"> za {name}</span>}</ProjectLink>
+                {type === "web" && <>
+                  <div className="shop-links" id="webshopovi">
+                    <ProjectLink className="text-link" type="shop">Upit za webshop <Icon name="up-right" /></ProjectLink>
+                    <a href="/alati/kalkulator-cijene-webshopa">Kalkulator cijene webshopa</a>
+                    <a href="/tehnicka-provjera-weba">Tehnička provjera weba</a>
+                  </div>
+                  <Packages />
+                </>}
+              </div>
+            </details>)}
         </div>
       </section>
-
-      <section id="webshopovi" className="section shop-section" aria-labelledby="shop-title">
-        <div className="frame shop-grid">
-          <div className="shop-intro">
-            <h2 id="shop-title">Webshopovi po mjeri</h2>
-            <p>Katalog, plaćanje i dostavu povezujemo u trgovinu koju možete voditi svaki dan. Novi webshop, redizajn ili preseljenje procjenjujemo prema vašim proizvodima i načinu rada.</p>
-            <ProjectLink type="shop" className="text-link">Zatražite ponudu za webshop <Icon name="up-right" /></ProjectLink>
+      <AutomationDemo />
+      <section className="dark-band" id="studio" aria-labelledby="film-title">
+        <div className="frame section production">
+          <div>
+            <p className="kicker">Kreativni studio</p>
+            <h2 id="film-title">Vaša priča u nekoliko sekundi.</h2>
+            <p>Od prve ideje do montaže za društvene mreže. Pogledajte kako smo u 12 sekundi predstavili usluge našeg studija pokretom i tipografijom.</p>
+            <ProjectLink type="video" className="text-link">Želim reklamni video <Icon name="up-right" /></ProjectLink>
           </div>
-          <div className="shop-tool">
-            <h3>Kalkulator cijene webshopa</h3>
-            <p>Odaberite veličinu kataloga, način unosa proizvoda i dodatne funkcije. Svoj odabir možete priložiti upitu.</p>
-            <a className="button button-light" href="/alati/kalkulator-cijene-webshopa">Otvorite kalkulator <Icon name="right" /></a>
-          </div>
+          <figure><Film poster /><figcaption>deweb · Promotivni video <span>00:12 · Bez zvuka</span></figcaption></figure>
         </div>
       </section>
-
-      <section id="interni-alati" className="frame section" aria-labelledby="tools-title">
-        <div className="tools-grid">
-          <div className="tools-intro">
-            <h2 id="tools-title">Poslovni alati po mjeri</h2>
-            <p className="lede">Pokažite nam kako danas radite ili opišite što tek želite uvesti. Zajedno određujemo što alat treba omogućiti ljudima koji ga koriste i koje podatke trebaju imati pri ruci.</p>
-            <ProjectLink type="tool" className="text-link">Opišite što vam treba <Icon name="up-right" /></ProjectLink>
-          </div>
-          <article className="tool-examples">
-            <h3>Što alat može olakšati?</h3>
-            <ul>
-              <li>Planiranje smjena i raspoređivanje ekipa na terenu</li>
-              <li>Praćenje zaliha i opreme na više lokacija</li>
-              <li>Slanje dokumenata na odobrenje i praćenje rokova</li>
-              <li>Pripremu izvještaja iz podataka u više programa</li>
-            </ul>
-          </article>
-        </div>
-        <details className="disclosure experiments">
-          <summary>Piloti, prototipi i razvoj <Icon name="plus" /></summary>
-          <div className="experiment-list">
-            <div><h4>Ponude</h4><p>U pilot-aplikaciji tim odabire artikle iz kataloga, sastavlja ponudu sa slikama, preuzima PDF i postavlja podsjetnik za razgovor s kupcem.</p></div>
-            <div><h4>Konfiguratori za ponude</h4><p>Demonstracije u kojima kupac bira opcije proizvoda, a prodaja dobiva strukturiran upit.</p></div>
-            <div><h4>VSME Passport</h4><p>Alat u razvoju za organiziranje podataka o održivosti malih i srednjih poduzeća.</p></div>
-          </div>
-        </details>
-      </section>
-
-      <section id="proces" className="process-section section" aria-labelledby="process-title">
-        <div className="frame">
-          <h2 id="process-title">Kako izgleda suradnja</h2>
-          <ol className="process-list">
-            {process.map(([title, copy]) => <li key={title} className="reveal-on-scroll" data-reveal><h3>{title}</h3><p>{copy}</p></li>)}
-          </ol>
+      <section className="section frame stages" id="proces" aria-labelledby="process-title">
+        <div className="reveal-on-scroll" data-reveal>
+          <p className="kicker">Kako radimo</p>
+          <h2 id="process-title">Od razgovora do predaje.</h2>
+          <Process stages={stages} />
         </div>
       </section>
-
-      <section id="pitanja" className="frame section split-section" aria-labelledby="faq-title">
-        <h2 id="faq-title">Česta pitanja</h2>
-        <div>
-          {questions.map(([question, answer]) => (
-            <details className="disclosure" key={question}>
-              <summary>{question}<Icon name="plus" /></summary><p>{answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section id="kontakt" className="contact-section section" aria-labelledby="contact-title">
+      <section id="kontakt" className="section contact-section" aria-labelledby="contact-title">
         <div className="frame split-section">
           <div className="contact-intro">
-            <h2 id="contact-title" tabIndex={-1}>Što želite izraditi?</h2>
-            <p className="lede">Opišite što vam treba i što danas želite poboljšati. Upit ide izravno osobi koja će voditi vaš projekt.</p>
-            <address><strong>Dinko Vuković</strong><a href="mailto:dinko@deweb.hr">dinko@deweb.hr <Icon name="up-right" /></a></address>
+            <p className="kicker">Poslovni upit</p>
+            <h2 id="contact-title" tabIndex={-1}>Razgovarajmo o projektu<span>.</span></h2>
+            <address><a href="mailto:dinko@deweb.hr">dinko@deweb.hr <Icon name="up-right" /></a></address>
           </div>
           <div id="problem-form"><ProblemForm initialSelection={initialSelection} /></div>
         </div>

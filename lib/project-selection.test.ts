@@ -24,6 +24,9 @@ test("Service and package links preserve the intended selection without JavaScri
     { href: projectSelectionHref("web", "business"), type: "web", packageId: "business" },
     { href: projectSelectionHref("shop"), type: "shop", packageId: "" },
     { href: projectSelectionHref("tool"), type: "tool", packageId: "" },
+    { href: projectSelectionHref("video"), type: "video", packageId: "" },
+    { href: projectSelectionHref("automation"), type: "automation", packageId: "" },
+    { href: projectSelectionHref("consulting"), type: "consulting", packageId: "" },
     { href: projectSelectionHref("unsure"), type: "unsure", packageId: "" },
   ] as const;
 

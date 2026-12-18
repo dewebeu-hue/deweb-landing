@@ -1,6 +1,13 @@
-type IconName = "right" | "up-right" | "left" | "down" | "web" | "bag" | "tool" | "check" | "plus" | "menu" | "close";
+type IconName = "zoom-in" | "zoom-out" | "verified" | "replay" | "swap" | "right" | "up-right" | "left" | "down" | "web" | "bag" | "tool" | "check" | "plus" | "menu" | "close";
+
+const lens = <><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M7 10h6" /></>;
 
 const paths: Record<IconName, React.ReactNode> = {
+  "zoom-in": <>{lens}<path d="M10 7v6" /></>,
+  "zoom-out": lens,
+  verified: <><circle cx="12" cy="12" r="9.25" /><path d="m7.8 12 2.8 2.8 5.8-6" /></>,
+  replay: <path d="M3.5 4v5.5H9M4 9a8.5 8.5 0 1 1 .3 7" />,
+  swap: <path d="M3 8h17l-4.5-4.5M21 16H4l4.5 4.5" />,
   right: <path d="M4 12h15m-6-6 6 6-6 6" />,
   left: <path d="M20 12H5m6 6-6-6 6-6" />,
   "up-right": <path d="M6 18 18 6M6.5 6H18v11.5" />,

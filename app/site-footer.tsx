@@ -10,7 +10,7 @@ export function SiteFooter() {
             <a className="footer-brand" href="/" aria-label="deweb — naslovnica">
               <Image src="/deweb-logo.svg" alt="deweb" width={210} height={49} />
             </a>
-            <p>Web-stranice i poslovni alati po mjeri</p>
+            <p>Kreativno-tehnološki studio</p>
           </div>
           <div className="footer-contact">
             <a href="mailto:dinko@deweb.hr">dinko@deweb.hr <Icon name="up-right" /></a>

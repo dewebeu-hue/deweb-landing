@@ -1,7 +1,7 @@
 import { webPackages } from "./web-packages.ts";
 import { priceHelpOptions } from "./price-help.ts";
 
-export const projectTypes = ["web", "shop", "tool", "saas", "prices", "unsure"] as const;
+export const projectTypes = ["web", "shop", "tool", "saas", "video", "automation", "consulting", "prices", "unsure"] as const;
 export type ProjectType = (typeof projectTypes)[number];
 export const companyTypes = [
   "Trgovačko društvo",
@@ -17,7 +17,7 @@ export type ProblemFormData = {
   selectedHelp?: string;
   fullName: string;
   companyName: string;
-  companyType: string;
+  companyType?: string;
   email: string;
   phone?: string;
   currentWebsite?: string;
@@ -32,7 +32,7 @@ export type ContactEmailConfig = { apiKey: string; toEmail: string; fromEmail: s
 export type ContactEmailPayload = { from: string; to: string[]; reply_to: string; subject: string; text: string };
 
 export const successMessage = "Hvala. Upit je predan za slanje. Javit ćemo vam se kad ga primimo.";
-export const requiredProblemFields = ["projectType", "fullName", "email", "companyName", "companyType", "problem"] as const satisfies readonly (keyof ProblemFormData)[];
+export const requiredProblemFields = ["projectType", "fullName", "email", "companyName", "problem"] as const satisfies readonly (keyof ProblemFormData)[];
 export type RequiredProblemField = (typeof requiredProblemFields)[number];
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -94,7 +94,7 @@ export function prepareProblemSubmission(data: Partial<ProblemFormData>): Proble
 
 function projectTypeLabel(type: ProjectType | "") {
   if (!type) return "Nije navedeno";
-  return { web: "Web-stranica", shop: "Webshop", tool: "Interni alat ili poslovna aplikacija", saas: "SaaS rješenje", prices: "Bazne cijene i mrežni cjenik", unsure: "Nisam još siguran" }[type];
+  return { web: "Web-stranica", shop: "Webshop", tool: "Interni alat ili poslovna aplikacija", saas: "SaaS rješenje", video: "Reklamni video", automation: "AI i automatizacija", consulting: "Poslovno savjetovanje", prices: "Bazne cijene i mrežni cjenik", unsure: "Nisam još siguran" }[type];
 }
 
 function subjectDetail(submission: ProblemSubmission) {
@@ -120,7 +120,7 @@ export function buildContactEmailPayload(data: ProblemFormData, config: ContactE
       options.test ? "TEST — provjera kontaktnog obrasca" : "Novi kontaktni upit", "",
       `Ime: ${submission.fullName}`,
       `Naziv poslovnog subjekta: ${submission.companyName}`,
-      `Vrsta subjekta: ${submission.companyType}`,
+      submission.companyType ? `Vrsta subjekta: ${submission.companyType}` : undefined,
       `Email: ${submission.email}`,
       submission.phone && `Telefon: ${submission.phone}`,
       `Vrsta projekta: ${projectTypeLabel(submission.projectType)}`,

@@ -8,11 +8,12 @@ import robots from "../app/robots.ts";
 
 const root = process.cwd();
 
-test("landing metadata describes websites, webshops, and business tools", () => {
+test("landing metadata covers the studio services and retains a canonical URL", () => {
   const page = readFileSync(join(root, "app", "page.tsx"), "utf8");
 
-  assert.match(page, /title: "Izrada web-stranica, webshopova i poslovnih alata \| deweb"/);
-  assert.match(page, /description: "deweb izrađuje web-stranice, webshopove i poslovne alate po mjeri\./);
+  assert.match(page, /Web stranice, aplikacije, video i AI automatizacija/);
+  assert.match(page, /Kreativno-tehnološki studio za izradu web stranica, webshopova i SaaS aplikacija/);
+  assert.match(page, /metadata: Metadata = \{\s+title, description,/);
   assert.match(page, /<link rel="canonical" href=\{`\$\{SITE_ORIGIN\}\/`\} \/>/);
   assert.match(page, /url: "\/og-deweb\.png"/);
 });

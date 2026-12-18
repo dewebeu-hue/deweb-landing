@@ -23,6 +23,7 @@ export function ProjectLink({
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    event.currentTarget.closest("dialog")?.close();
     window.history.pushState(null, "", href);
     window.dispatchEvent(new CustomEvent(projectSelectionEvent, { detail: { type, packageId: packageId ?? "" } }));
     document.getElementById("kontakt")?.scrollIntoView();

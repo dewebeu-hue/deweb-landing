@@ -2,6 +2,7 @@ node_modules
 .next
 out
 .env*.local
+.vercel/
 .npm-cache
 *.tsbuildinfo
 *.log

@@ -30,14 +30,22 @@ test("price inquiries validate the business and selected help and carry them int
 
 test("client and server reject missing type, invalid email, short description, and inconsistent package", () => {
   const missing = validateProblemForm({ fullName: "Ana", email: "", problem: "" });
-  assert.deepEqual(missing.missingFields, ["projectType", "email", "companyName", "companyType", "problem"]);
-  assert.deepEqual(validateContactPayload({ ...valid, companyName: " ", companyType: "" }).errors, ["companyName", "companyType"]);
+  assert.deepEqual(missing.missingFields, ["projectType", "email", "companyName", "problem"]);
+  assert.deepEqual(validateContactPayload({ ...valid, companyName: " ", companyType: "" }).errors, ["companyName"]);
   assert.deepEqual(validateContactPayload({ ...valid, companyType: "Potrošač" }).errors, ["companyType"]);
   assert.deepEqual(validateContactPayload({ ...valid, email: "bad", problem: "short" }).errors, ["email", "problem"]);
   assert.deepEqual(validateContactPayload({ ...valid, projectType: "tool", selectedPackage: "business" }).errors, ["selectedPackage"]);
   assert.deepEqual(validateContactPayload({ ...valid, selectedPackage: "made-up" }).errors, ["selectedPackage"]);
   for (const email of ["ana@example.com\r\nBcc: attacker@example.com", "Ana <ana@example.com>", "ana@example.com\u0000"]) {
     assert.deepEqual(validateContactPayload({ ...valid, email }).errors, ["email"]);
+  }
+});
+
+test("a business inquiry can omit the company type without sending a blank line", () => {
+  for (const companyType of ["", undefined]) {
+    const data = { ...valid, companyType };
+    assert.equal(validateContactPayload(data).valid, true);
+    assert.doesNotMatch(buildContactEmailPayload(data, config).text, /Vrsta subjekta:/);
   }
 });
 
@@ -125,4 +133,13 @@ test("accepted provider response without ID stays distinguishable from a recorde
 
 test("provider rejection does not count as successful sending", async () => {
   await assert.rejects(() => sendContactEmail(valid, config, async () => new Response("rejected", { status: 401 })), /Email provider failed/);
+});
+
+test("studio inquiries keep their chosen service in the email and reject stale packages", () => {
+  for (const [projectType, label] of [["video", "Reklamni video"], ["automation", "AI i automatizacija"], ["consulting", "Poslovno savjetovanje"]] as const) {
+    const data = { ...valid, projectType, selectedPackage: "" };
+    assert.equal(validateContactPayload(data).valid, true);
+    assert.equal(validateContactPayload({ ...data, selectedPackage: "simple" }).valid, false);
+    assert.ok(buildContactEmailPayload(data, config).subject.endsWith(label));
+  }
 });
