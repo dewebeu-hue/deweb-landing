@@ -28,5 +28,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/|api/|work/|favicon\\.svg$|deweb-logo\\.svg$|deweb-usluge\\.webp$|og-deweb\\.png$|robots\\.txt$|sitemap\\.xml$).*)"],
+  matcher: ["/((?!_next/|api/|work/|favicon\\.svg$|favicon\\.ico$|apple-touch-icon\\.png$|deweb-logo\\.svg$|deweb-usluge\\.webp$|og-deweb\\.png$|robots\\.txt$|sitemap\\.xml$).*)"],
 };
