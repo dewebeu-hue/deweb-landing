@@ -4,6 +4,7 @@ import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import "./surfaces.css";
 import "./studio.css";
+import "./detail.css";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 

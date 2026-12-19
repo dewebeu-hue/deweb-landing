@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { publishedProjects } from "../lib/portfolio-projects";
+import { studyPaths } from "../lib/studio-paths";
 import { Collection, Market, Travel } from "./project-demos";
 import { ProjectLink } from "./project-link";
 import { Icon } from "./ui-icon";
@@ -50,7 +51,9 @@ export function Portfolio() {
               <Demo />
               <div className="work-caption">
                 <div>
-                  <h3 id={"work-" + i}>{item.name} <span>{item.type}</span></h3>
+                  <h3 id={"work-" + i}>{item.name === "Buvljak" ? item.name :
+                    <a className="study-link" href={studyPaths[item.name]}>{item.name}<span className="sr-only"> – studija slučaja</span><Icon name="right" /></a>
+                  } <span>{item.type}</span></h3>
                   <p>{value}</p>
                 </div>
                 <button className="work-open text-link" aria-haspopup="dialog" type="button"
@@ -70,6 +73,7 @@ export function Portfolio() {
             <dl>{[problem, approach, project.summary, result].map((text, i) =>
               <div key={i}><dt>{["Problem", "Pristup", "Izvedba", "Rezultat"][i]}</dt><dd>{text}</dd></div>)}</dl>
             <ProjectLink type={type} className="button">{inquiry}<Icon name="up-right" /></ProjectLink>
+            {project.name !== "Buvljak" && <a className="text-link study-site" href={studyPaths[project.name]}>Cijela studija projekta {project.name} <Icon name="right" /></a>}
             <a className="text-link study-site" href={project.href} target="_blank" rel="noopener noreferrer">{project.domain} <Icon name="up-right" /><span className="sr-only"> (nova kartica)</span></a>
           </div>
         </dialog>

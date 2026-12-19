@@ -61,7 +61,9 @@ test("production app does not include tracking or cookie-banner behavior", () =>
   for (const file of productionFiles) {
     const contents = readFileSync(file, "utf8");
 
-    assert.doesNotMatch(contents, /<Script|<script|googletagmanager|google-analytics|gtag\(|fbq\(|hj\(/i);
+    // The Organization data block is inert. Keep rejecting executable scripts and trackers.
+    const markup = contents.replace('<script type="application/ld+json" dangerouslySetInnerHTML=', "");
+    assert.doesNotMatch(markup, /<script|googletagmanager|google-analytics|gtag\(|fbq\(|hj\(/i);
     assert.doesNotMatch(contents, /document\.cookie|cookies\(|setCookie|Accept|Reject/);
   }
 });

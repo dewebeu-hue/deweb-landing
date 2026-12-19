@@ -21,7 +21,7 @@ export function ProjectLink({
   const href = projectSelectionHref(type, packageId);
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !document.getElementById("kontakt")) return;
     event.preventDefault();
     event.currentTarget.closest("dialog")?.close();
     window.history.pushState(null, "", href);

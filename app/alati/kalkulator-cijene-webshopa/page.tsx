@@ -5,9 +5,9 @@ import { WebshopCalculator } from "./webshop-calculator";
 import { Icon } from "../../ui-icon";
 
 export const metadata: Metadata = {
-  title: "Kalkulator cijene webshopa | deweb",
-  description: "Pripremite procjenu za izradu, redizajn ili preseljenje webshopa prema veličini kataloga, unosu proizvoda i dodatnim funkcijama.",
-  robots: { index: false, follow: false },
+  title: "Koliko košta izrada webshopa? Kalkulator cijene | deweb",
+  description: "Procijenite cijenu novog webshopa, redizajna ili preseljenja. Odaberite broj proizvoda, način unosa i dodatke pa pošaljite odabir uz upit.",
+  alternates: { canonical: "/alati/kalkulator-cijene-webshopa" },
 };
 
 export default function WebshopCalculatorPage() {
@@ -45,6 +45,8 @@ export default function WebshopCalculatorPage() {
         <div className="body-copy">
           <p>Prilagođavamo predložak vašem brendu, postavljamo katalog, košaricu, jedan standardni način kartičnog plaćanja uz kompatibilni dodatak i osnovna pravila dostave. Rad provjeravamo probnom narudžbom. Procjena podrazumijeva jedan jezik i pripremljene materijale.</p>
           <p>Opise, fotografije, prijevode, povijest narudžbi i složenije funkcije dogovaramo prema opsegu. Konačnu ponudu dobivate nakon provjere zahtjeva.</p>
+          <p>Procjena pokriva jednokratnu izradu. Domena, hosting i licence mogu se obnavljati zasebno. Naknade za kartično plaćanje ovise o pružatelju usluge.</p>
+          <p><a className="inline-link" href="/izrada-webshopa">Kako izgleda izrada webshopa</a> · <a className="inline-link" href="/projekti/moira">Redizajn trgovine MOIRA</a></p>
         </div>
       </section>
     </main>

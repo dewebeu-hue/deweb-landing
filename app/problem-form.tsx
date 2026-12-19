@@ -16,7 +16,7 @@ import { InquiryConfirmation } from "./inquiry-confirmation";
 import { priceHelpOptions } from "../lib/price-help";
 
 const projectQuestions: Partial<Record<ProjectType, string>> = {
-  web: "Što želite da posjetitelj učini na vašem webu?",
+  web: "Što želite izraditi ili promijeniti na webu?",
   shop: "Što prodajete i koliko proizvoda imate?",
   tool: "Tko će koristiti aplikaciju i za koji zadatak?",
   video: "Što želite predstaviti i na kojoj mreži?",

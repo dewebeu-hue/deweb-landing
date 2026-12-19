@@ -1,0 +1,49 @@
+.detail-page .detail-hero {
+  display:grid;
+  align-items:end;
+  padding-block:clamp(54px,8vw,130px);
+  gap:clamp(24px,4vw,70px);
+}
+.detail-page .detail-hero h1 {
+  font-size:clamp(2rem,9.6vw,4rem);
+  line-height:1.04;
+  text-wrap:balance;
+}
+.detail-hero .kicker { min-height:44px; width:fit-content; margin-bottom:12px; }
+.detail-hero a.kicker:hover { text-decoration:underline; text-underline-offset:5px; }
+.detail-hero p { color:#c1c9da; font-size:clamp(1.09rem,1.52vw,1.45rem); max-width:45ch; line-height:1.5; }
+.detail-hero .button { margin-top:26px; }
+.detail-page .button { text-align:left; max-width:100%; }
+.detail-page .scope-list dd { font-size:clamp(1rem,1.28vw,1.16rem); }
+.detail-page .scope-list dt { font-weight:550; letter-spacing:-.02em; }
+.detail-page .scope-list > div:last-child { padding-bottom:0; }
+.detail-page .feature-case { background:var(--mist); }
+.detail-page .feature-case p:not(.kicker) { color:var(--muted); }
+.detail-page .feature-case .text-link { color:var(--teal); }
+.detail-page .feature-case img { width:100%; height:auto; box-shadow:0 12px 35px -16px #1114; }
+.detail-page .body-copy > .text-link { margin-top:16px; }
+.detail-page .detail-end, .detail-page .offer-list article, .detail-page .section + .section { border-top:1px solid var(--line); }
+.offer-list article { margin-bottom:30px; padding-top:24px; }
+.offer-list article h3 { font-weight:480; color:var(--ink); margin-bottom:12px; }
+.offer-list ul { font-size:1rem; padding-left:20px; list-style:disc; margin-block:14px; }
+.shop-estimates { margin-block:24px; color:var(--ink); }
+.detail-page .shop-estimates dd { color:var(--teal); font-size:1.4rem; }
+.detail-page .work-stage { margin-top:0; display:block; }
+.detail-page .work-stage .example { min-height:460px; }
+.service-pages a, .work-caption .study-link { display:inline-flex; align-items:center; gap:6px; min-height:44px; }
+.service-pages { margin:9px 0 0; }
+.service-pages a { color:var(--teal); }
+.service-pages svg { width:16px; }
+.work-caption h3 .study-link:hover { text-decoration:underline; text-underline-offset:5px; }
+.work-caption .study-link svg { width:18px; color:var(--teal); }
+@media(min-width:900px) {
+  .detail-hero { grid-template-columns:minmax(0,1.32fr) minmax(0,1fr); }
+  .detail-page .detail-hero h1 { font-size:clamp(3.2rem,5.55vw,5.5rem); }
+}
+@media(max-width:480px) {
+  .detail-page .button { padding-inline:18px; gap:12px; font-size:.75rem; }
+  .detail-page h2 { font-size:clamp(2rem,9.3vw,2.4rem); }
+}
+.case-cover { padding:clamp(22px,6vw,80px) 5%; }
+.case-cover img { margin:auto; }
+.case-result { padding-block:clamp(32px,5vw,74px); border-top:1px solid var(--line); }

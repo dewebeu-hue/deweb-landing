@@ -11,12 +11,14 @@ import { Film } from "./studio-film";
 import { Icon } from "./ui-icon";
 import { readProjectSelection, type ProjectSelectionParams } from "../lib/project-selection";
 import { webOfferTerms, webPackages } from "../lib/web-packages";
-import { SITE_ORIGIN } from "../lib/seo-policy";
+import { organization, SITE_ORIGIN } from "../lib/seo-policy";
+import { servicePaths } from "../lib/studio-paths";
 
 const title = "deweb | Web stranice, aplikacije, video i AI automatizacija";
 const description = "Kreativno-tehnološki studio za izradu web stranica, webshopova i SaaS aplikacija, video oglase i automatizaciju poslovanja. Pogledajte projekte i pošaljite upit.";
 export const metadata: Metadata = {
   title, description,
+  verification: { google: "qe6JeUzYOWeGNXwPKjpDcjMFxB9m-lCCwGwP32mcCHM" },
   openGraph: {
     title, description, url: SITE_ORIGIN + "/", siteName: "deweb",
     images: [{ url: "/og-deweb.png", width: 1200, height: 630, alt: "deweb — kreativno-tehnološki studio" }],
@@ -78,6 +80,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Pro
   return (
     <main id="sadrzaj" className="studio">
       <link rel="canonical" href={`${SITE_ORIGIN}/`} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
       <ScrollReveal />
       <section id="vrh" className="hero-surface" aria-labelledby="hero-title"><ServiceHero /></section>
       <Portfolio />
@@ -92,6 +95,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<Pro
                 <ServiceVisual type={type} />
                 <h3>{problem}</h3>
                 <p>{answer}</p>
+                <div className="shop-links service-pages">
+                  <a href={servicePaths[type]}>{type === "web" ? "Izrada web stranica" : <>Više o usluzi<span className="sr-only"> {name}</span></>} <Icon name="right" /></a>
+                  {type === "web" && <a href={servicePaths.shop}>Izrada webshopa <Icon name="right" /></a>}
+                </div>
                 {type === "automation" && <a className="demo-jump" href="#primjer-automatizacije">Isprobajte obradu upita <Icon name="down" /></a>}
                 <ProjectLink type={type} className="text-link">{type === "web" ? "Upit za web stranicu" : "Pošaljite upit"} <Icon name="up-right" />{type !== "web" && <span className="sr-only"> za {name}</span>}</ProjectLink>
                 {type === "web" && <>

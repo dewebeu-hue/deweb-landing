@@ -40,6 +40,7 @@ export default function TechnicalReviewPage() {
         <h2 id="scope-title">Što provjeravamo</h2>
         <dl className="scope-list">{areas.map(([area, text]) => <div key={area}><dt>{area}</dt><dd>{text}</dd></div>)}</dl>
       </section>
+      <div className="frame"><a className="text-link" href="/odrzavanje-web-stranica">Održavanje nakon provjere <Icon name="right" /></a></div>
       <section className="process-section section">
         <div className="frame split-section">
           <h2>Podrška za agencije</h2>

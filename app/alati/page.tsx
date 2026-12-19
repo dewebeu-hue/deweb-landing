@@ -3,9 +3,9 @@ import { webshopPricingForEnvironment } from "../../lib/webshop-price-config";
 import { Icon } from "../ui-icon";
 
 export const metadata: Metadata = {
-  title: "Besplatni alati | deweb",
+  title: "Besplatni alati za trgovce i vlasnike webshopova | deweb",
   description: "Provjerite obveze za bazne cijene i mrežni cjenik ili pripremite zahtjeve za webshop.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "/alati" },
 };
 
 export default function ToolsPage() {
@@ -13,7 +13,7 @@ export default function ToolsPage() {
   return (
     <main id="sadrzaj" className="tools-directory">
       <div className="page-heading">
-        <div className="frame section-intro"><h1>Besplatni alati</h1><p>Provjerite koje cijene trebate prikazati kupcima ili pripremite zahtjeve prije razgovora o webshopu.</p></div>
+          <div className="frame section-intro"><h1>Besplatni alati</h1><p>Prodajete u trgovini, na sajmu ili online? Provjerite koje cijene istaknuti za svako prodajno mjesto. Ako tek planirate webshop ili mijenjate postojeći, krenite od kalkulatora.</p></div>
       </div>
       <section className="frame section">
         <article className="tool-feature mb-8">
